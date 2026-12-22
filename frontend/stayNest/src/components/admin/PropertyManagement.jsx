@@ -133,7 +133,7 @@ const PropertyManagement = () => {
         {properties.map((property) => (
           <div
             key={property._id}
-            className="border rounded-lg p-6 hover:shadow-md transition-shadow"
+            className="border rounded-lg p-6 transition-shadow"
           >
             <div className="flex justify-between items-start">
               <div className="flex-1">
@@ -163,17 +163,17 @@ const PropertyManagement = () => {
                     </p>
                     <div className="mt-2 space-y-1">
                       <p className="text-sm text-gray-500">
-                        📍 {property.location?.address},{" "}
+                        {property.location?.address},{" "}
                         {property.location?.city}
                       </p>
                       <p className="text-sm text-gray-500">
-                        🏠 {property.propertyType} • {property.bedrooms} bed •{" "}
+                        {property.propertyType} • {property.bedrooms} bed •{" "}
                         {property.bathrooms} bath • {property.maxGuests} guests
                       </p>
                       <p className="text-sm text-gray-500">
-                        👤 Host: {property.host?.name} ({property.host?.email})
+                        Host: {property.host?.name} ({property.host?.email})
                       </p>
-                      <p className="text-lg font-bold text-green-600">
+                      <p className="text-lg font-semibold text-green-600">
                         ${property.price}/night
                       </p>
                     </div>
@@ -193,9 +193,9 @@ const PropertyManagement = () => {
                       }`}
                     >
                       {property.isApproved === true
-                        ? "✅ Approved"
+                        ? "Approved"
                         : property.isApproved === false
-                          ? "❌ Rejected"
+                          ? "Rejected"
                           : "⏳ Pending Approval"}
                     </span>
 
@@ -212,7 +212,7 @@ const PropertyManagement = () => {
                         onClick={() => approveProperty(property._id, true)}
                         className="bg-green-500 text-white px-4 py-2 rounded text-sm hover:bg-green-600 transition-colors"
                       >
-                        ✅ Approve
+                        Approve
                       </button>
                     )}
 
@@ -221,7 +221,7 @@ const PropertyManagement = () => {
                         onClick={() => handleReject(property._id)}
                         className="bg-yellow-500 text-white px-4 py-2 rounded text-sm hover:bg-yellow-600 transition-colors"
                       >
-                        ❌ Reject
+                        Reject
                       </button>
                     )}
 
@@ -241,7 +241,6 @@ const PropertyManagement = () => {
 
       {properties.length === 0 && (
         <div className="text-center py-12 text-gray-500">
-          <div className="text-4xl mb-4">🏠</div>
           <p>No properties found matching your criteria.</p>
         </div>
       )}

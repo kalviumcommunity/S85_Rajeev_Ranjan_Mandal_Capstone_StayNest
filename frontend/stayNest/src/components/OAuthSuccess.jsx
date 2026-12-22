@@ -66,11 +66,11 @@ const OAuthSuccess = () => {
   }, [searchParams, navigate, setUser]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50">
       <div className="max-w-md w-full">
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/20 p-8 text-center">
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg border border-white/20 p-8 text-center">
           {/* Loading Spinner */}
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-blue-600 rounded-2xl shadow-lg mb-6">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl shadow-sm mb-6 bg-emerald-700">
             <svg
               className="w-8 h-8 text-white animate-spin"
               xmlns="http://www.w3.org/2000/svg"
@@ -93,27 +93,10 @@ const OAuthSuccess = () => {
             </svg>
           </div>
 
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Authentication Successful!
+          <h2 className="text-2xl font-semibold text-gray-900 mb-2">
+            Signed in
           </h2>
           <p className="text-gray-600 mb-4">Processing your login...</p>
-
-          {/* Success Animation */}
-          <div className="flex justify-center">
-            <div className="animate-pulse">
-              <div className="flex space-x-1">
-                <div className="w-2 h-2 bg-primary-500 rounded-full animate-bounce"></div>
-                <div
-                  className="w-2 h-2 bg-primary-500 rounded-full animate-bounce"
-                  style={{ animationDelay: "0.1s" }}
-                ></div>
-                <div
-                  className="w-2 h-2 bg-primary-500 rounded-full animate-bounce"
-                  style={{ animationDelay: "0.2s" }}
-                ></div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>

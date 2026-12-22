@@ -304,7 +304,7 @@ const PropertyImageUpload = ({
         compressed).
       </p>
       <p className="text-xs text-blue-600 mt-1">
-        ✨ Smart optimization: Images are automatically resized, compressed, and
+        Images are automatically resized, compressed, and
         converted to the best format for fast loading while maintaining quality.
       </p>
     </div>

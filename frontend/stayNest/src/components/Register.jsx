@@ -110,7 +110,7 @@ const Register = () => {
               className="h-48 w-auto"
             />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Join StayNest</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Join StayNest</h1>
           <p className="text-gray-600 mt-2">
             Create your account to get started
           </p>
@@ -119,7 +119,7 @@ const Register = () => {
         <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
           <div className="px-8 py-10 sm:px-10 sm:py-12">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-2">
+              <h2 className="text-3xl font-semibold mb-2 text-gray-900">
                 Create your account
               </h2>
               <p className="text-gray-600">
@@ -196,7 +196,7 @@ const Register = () => {
                         errors.name
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
                           : "border-gray-200 focus:border-primary-500 focus:ring-primary-500"
-                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-all duration-200 bg-white border-gray-200 focus:bg-white`}
+                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-colors duration-200 bg-white border-gray-200 focus:bg-white`}
                       placeholder="John Doe"
                     />
                   </div>
@@ -248,7 +248,7 @@ const Register = () => {
                         errors.email
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
                           : "border-gray-200 focus:border-primary-500 focus:ring-primary-500"
-                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-all duration-200 bg-white border-gray-200 focus:bg-white`}
+                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-colors duration-200 bg-white border-gray-200 focus:bg-white`}
                       placeholder="you@example.com"
                     />
                   </div>
@@ -303,7 +303,7 @@ const Register = () => {
                         errors.password
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
                           : "border-gray-200 focus:border-primary-500 focus:ring-primary-500"
-                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-all duration-200 bg-white border-gray-200 focus:bg-white`}
+                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-colors duration-200 bg-white border-gray-200 focus:bg-white`}
                       placeholder="••••••••"
                     />
                   </div>
@@ -358,7 +358,7 @@ const Register = () => {
                         errors.confirmPassword
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
                           : "border-gray-200 focus:border-primary-500 focus:ring-primary-500"
-                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-all duration-200 bg-white border-gray-200 focus:bg-white`}
+                      } rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-colors duration-200 bg-white border-gray-200 focus:bg-white`}
                       placeholder="••••••••"
                     />
                   </div>
@@ -397,7 +397,7 @@ const Register = () => {
                       />
                       <label
                         htmlFor="guest-role"
-                        className={`flex items-center justify-center p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 ${
+                        className={`flex items-center justify-center p-4 border-2 rounded-xl cursor-pointer transition-colors duration-200 ${
                           formData.role === "guest"
                             ? "border-primary-500 bg-primary-50 text-primary-700"
                             : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
@@ -435,7 +435,7 @@ const Register = () => {
                       />
                       <label
                         htmlFor="host-role"
-                        className={`flex items-center justify-center p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 ${
+                        className={`flex items-center justify-center p-4 border-2 rounded-xl cursor-pointer transition-colors duration-200 ${
                           formData.role === "host"
                             ? "border-primary-500 bg-primary-50 text-primary-700"
                             : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
@@ -469,7 +469,7 @@ const Register = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-blue-600 hover:from-primary-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 transform active:scale-[0.98] bg-primary-700 hover:bg-primary-800"
                 >
                   {isSubmitting ? (
                     <>
@@ -545,7 +545,7 @@ const Register = () => {
               <div className="mt-6">
                 <Link
                   to="/login"
-                  className="group w-full flex justify-center py-3.5 px-4 border border-gray-200 rounded-xl shadow-sm text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="group w-full flex justify-center py-3.5 px-4 border border-gray-200 rounded-xl shadow-sm text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors duration-200 transform active:scale-[0.98]"
                 >
                   Sign in
                   <svg

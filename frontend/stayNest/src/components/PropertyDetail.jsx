@@ -1,3 +1,4 @@
+import { MapPinIcon } from "@heroicons/react/24/outline";
 import { useState, useEffect, useCallback } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -120,7 +121,7 @@ const PropertyDetail = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-4">
             {error || "Property Not Found"}
           </h2>
           <p className="text-gray-600 mb-6">
@@ -247,7 +248,7 @@ const PropertyDetail = () => {
                     <img
                       src={typeof image === "string" ? image : image?.url}
                       alt={`${property.title} ${index + 1}`}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover transition-transform duration-300"
                     />
                   </div>
                 ))}
@@ -261,16 +262,19 @@ const PropertyDetail = () => {
             <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                  <h1 className="text-3xl font-semibold text-gray-900 mb-2">
                     {property.title}
                   </h1>
-                  <p className="text-lg text-gray-600">
+                  <p className="flex items-start gap-2 text-base text-gray-600">
+                    <MapPinIcon aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary-700" />
+                    <span>
                     {property.location?.address ||
                       property.location?.city ||
                       "Location not specified"}
                     {property.location?.city &&
                       property.location?.state &&
                       `, ${property.location.city}, ${property.location.state}`}
+                    </span>
                   </p>
                 </div>
                 <div className="flex items-center">
@@ -412,14 +416,14 @@ const PropertyDetail = () => {
                   )}
                   <div className="flex items-center space-x-4 mt-3 text-sm text-gray-600">
                     <span>
-                      ⭐{" "}
+                      Rating:
                       {typeof property.host?.rating === "object"
                         ? property.host?.rating?.average || "4.8"
                         : property.host?.rating || "4.8"}{" "}
                       Host rating
                     </span>
                     <span>
-                      🏠 {property.host?.propertyCount || "1"} properties
+                      {property.host?.propertyCount || "1"} properties
                     </span>
                     <span>
                       📝{" "}
@@ -485,9 +489,9 @@ const PropertyDetail = () => {
 
           {/* Booking Card */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-lg border p-6 sticky top-6">
+            <div className="bg-white rounded-xl shadow-sm border p-6 sticky top-6">
               <div className="text-center mb-6">
-                <div className="text-3xl font-bold text-gray-900">
+                <div className="text-3xl font-semibold text-gray-900">
                   ₹{property.price}
                   <span className="text-lg font-normal text-gray-600">
                     {" "}
@@ -632,7 +636,7 @@ const PropertyDetail = () => {
 
               <button
                 onClick={handleBooking}
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg mb-4"
+                className="w-full text-white py-3 px-4 rounded-lg font-semibold transform transition-colors duration-300 shadow-sm mb-4 bg-primary-700 hover:bg-primary-800"
               >
                 {user ? "Proceed to Checkout" : "Login to Book"}
               </button>

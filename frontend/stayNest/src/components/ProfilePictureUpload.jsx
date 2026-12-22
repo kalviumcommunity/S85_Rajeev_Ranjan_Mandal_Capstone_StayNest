@@ -194,7 +194,7 @@ const ProfilePictureUpload = ({
               type="button"
               onClick={handleButtonClick}
               disabled={disabled || isUploading}
-              className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-semibold rounded-2xl hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+              className="px-6 py-3 text-white text-sm font-semibold rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transform transition-colors duration-300 shadow-sm bg-primary-700 hover:bg-primary-800"
             >
               {isUploading ? (
                 <div className="flex items-center">
@@ -267,7 +267,7 @@ const ProfilePictureUpload = ({
         !uploadError &&
         !isUploading && (
           <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
-            ✅ Image uploaded successfully! Don't forget to save your profile.
+            Image uploaded. Save your profile to apply it.
           </div>
         )}
     </div>

@@ -201,19 +201,11 @@ const UserProfile = () => {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-teal-600 overflow-hidden py-16">
-        {/* Background Elements */}
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/10 rounded-full blur-3xl animate-float"></div>
-        <div
-          className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-300/10 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "2s" }}
-        ></div>
-
+      <div className="relative overflow-hidden py-16 bg-primary-900">
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center glass text-white hover:bg-white/20 px-4 py-2 rounded-2xl mb-6 transform hover:scale-105 transition-all duration-300 animate-fade-in-up"
+            className="flex items-center text-white hover:bg-white/20 px-4 py-2 rounded-2xl mb-6 transform transition-colors duration-300"
           >
             <svg
               className="w-5 h-5 mr-2"
@@ -232,7 +224,7 @@ const UserProfile = () => {
           </button>
 
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 backdrop-blur-md rounded-full mb-6 animate-fade-in-up">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-full mb-6">
               <svg
                 className="w-10 h-10 text-white"
                 fill="none"
@@ -248,14 +240,12 @@ const UserProfile = () => {
               </svg>
             </div>
             <h1
-              className="text-4xl lg:text-5xl font-bold text-white mb-4 animate-fade-in-up"
-              style={{ animationDelay: "0.2s" }}
+              className="text-4xl lg:text-5xl font-semibold text-white mb-4"
             >
               My Profile
             </h1>
             <p
-              className="text-lg text-white/90 animate-fade-in-up"
-              style={{ animationDelay: "0.3s" }}
+              className="text-lg text-white/90"
             >
               Manage your account settings and preferences
             </p>
@@ -266,7 +256,7 @@ const UserProfile = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Success/Error Messages */}
         {success && (
-          <div className="mb-8 p-6 glass bg-emerald-50/80 border border-emerald-200/50 rounded-2xl text-emerald-700 shadow-lg animate-fade-in-up">
+          <div className="mb-8 p-6 bg-emerald-50/80 border border-emerald-200/50 rounded-2xl text-emerald-700 shadow-sm">
             <div className="flex items-center">
               <svg
                 className="w-5 h-5 mr-3 text-emerald-500"
@@ -287,7 +277,7 @@ const UserProfile = () => {
         )}
 
         {error && (
-          <div className="mb-8 p-6 glass bg-red-50/80 border border-red-200/50 rounded-2xl text-red-700 shadow-lg animate-fade-in-up">
+          <div className="mb-8 p-6 bg-red-50/80 border border-red-200/50 rounded-2xl text-red-700 shadow-sm">
             <div className="flex items-center">
               <svg
                 className="w-5 h-5 mr-3 text-red-500"
@@ -311,17 +301,16 @@ const UserProfile = () => {
           {/* Profile Info */}
           <div className="lg:col-span-2">
             <div
-              className="card-modern p-10 animate-fade-in-up"
-              style={{ animationDelay: "0.4s" }}
+              className="card-modern p-10"
             >
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="text-2xl font-semibold text-gray-900">
                   Profile Information
                 </h2>
                 {!isEditing && (
                   <button
                     onClick={() => setIsEditing(true)}
-                    className="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg"
+                    className="px-4 py-2 text-white rounded-2xl font-semibold transform transition-colors duration-300 shadow-sm bg-primary-700 hover:bg-primary-800"
                   >
                     Edit Profile
                   </button>
@@ -340,7 +329,7 @@ const UserProfile = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                      className="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/80 shadow-sm transition-colors duration-200"
                     />
                   </div>
 
@@ -354,7 +343,7 @@ const UserProfile = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                      className="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/80 shadow-sm transition-colors duration-200"
                     />
                   </div>
 
@@ -367,7 +356,7 @@ const UserProfile = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-200"
+                      className="w-full px-6 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white/80 shadow-sm transition-colors duration-200"
                     />
                   </div>
 
@@ -386,7 +375,7 @@ const UserProfile = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-4 px-8 rounded-2xl font-semibold hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl animate-glow"
+                      className="flex-1 text-white py-4 px-8 rounded-2xl font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transform transition-colors duration-300 shadow-sm bg-primary-700 hover:bg-primary-800"
                     >
                       {isSubmitting ? (
                         <div className="flex items-center justify-center">
@@ -427,7 +416,7 @@ const UserProfile = () => {
                           profilePicture: user.profilePicture || "",
                         });
                       }}
-                      className="px-8 py-4 glass border border-gray-200 text-gray-700 rounded-2xl font-semibold hover:bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
+                      className="px-8 py-4 border border-gray-200 text-gray-700 rounded-2xl font-semibold hover:bg-white hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transform transition-colors duration-300 shadow-md"
                     >
                       Cancel
                     </button>
@@ -443,7 +432,7 @@ const UserProfile = () => {
                           "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
                         }
                         alt={user.name}
-                        className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg"
+                        className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-sm"
                       />
                       <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-emerald-500 rounded-full border-2 border-white flex items-center justify-center">
                         <svg
@@ -462,7 +451,7 @@ const UserProfile = () => {
                       </div>
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold text-gray-900">
+                      <h3 className="text-2xl font-semibold text-gray-900">
                         {user.name}
                       </h3>
                       <div className="flex items-center mt-2">
@@ -478,8 +467,8 @@ const UserProfile = () => {
                           {user.role === "admin"
                             ? "👑 Admin"
                             : user.role === "host"
-                            ? "🏠 Host"
-                            : "👤 Guest"}
+                            ? "Host"
+                            : "Guest"}
                         </span>
                       </div>
                     </div>
@@ -532,11 +521,10 @@ const UserProfile = () => {
           <div className="space-y-8">
             {/* Change Password */}
             <div
-              className="card-modern p-8 animate-fade-in-up"
-              style={{ animationDelay: "0.5s" }}
+              className="card-modern p-8"
             >
               <div className="flex items-center mb-6">
-                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl flex items-center justify-center mr-4">
+                <div className="w-10 h-10 rounded-2xl flex items-center justify-center mr-4 bg-primary-700">
                   <svg
                     className="w-5 h-5 text-white"
                     fill="none"
@@ -551,15 +539,15 @@ const UserProfile = () => {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">Security</h3>
+                <h3 className="text-xl font-semibold text-gray-900">Security</h3>
               </div>
 
               {!showPasswordForm ? (
                 <button
                   onClick={() => setShowPasswordForm(true)}
-                  className="w-full bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 py-4 px-6 rounded-2xl font-semibold hover:from-gray-200 hover:to-gray-300 transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg"
+                  className="w-full text-gray-700 py-4 px-6 rounded-2xl font-semibold transform transition-colors duration-300 shadow-md bg-gray-100 hover:bg-gray-200"
                 >
-                  🔑 Change Password
+                  Change Password
                 </button>
               ) : (
                 <form onSubmit={handleUpdatePassword} className="space-y-4">
@@ -636,11 +624,10 @@ const UserProfile = () => {
 
             {/* Delete Account */}
             <div
-              className="card-modern p-8 border-red-200/50 animate-fade-in-up"
-              style={{ animationDelay: "0.6s" }}
+              className="card-modern p-8 border-red-200/50"
             >
               <div className="flex items-center mb-6">
-                <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-500 rounded-2xl flex items-center justify-center mr-4">
+                <div className="w-10 h-10 rounded-2xl flex items-center justify-center mr-4 bg-red-500">
                   <svg
                     className="w-5 h-5 text-white"
                     fill="none"
@@ -655,7 +642,7 @@ const UserProfile = () => {
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-red-600">Danger Zone</h3>
+                <h3 className="text-xl font-semibold text-red-600">Danger Zone</h3>
               </div>
               <p className="text-gray-600 mb-6 leading-relaxed">
                 Once you delete your account, there is no going back. Please be
@@ -663,9 +650,9 @@ const UserProfile = () => {
               </p>
               <button
                 onClick={handleDeleteAccount}
-                className="w-full bg-gradient-to-r from-red-500 to-red-600 text-white py-4 px-6 rounded-2xl font-semibold hover:from-red-600 hover:to-red-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+                className="w-full text-white py-4 px-6 rounded-2xl font-semibold transform transition-colors duration-300 shadow-sm bg-red-500 hover:bg-red-600"
               >
-                ⚠️ Delete Account
+                Delete Account
               </button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { MapPinIcon } from "@heroicons/react/24/outline";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -125,7 +126,7 @@ const Properties = () => {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading amazing properties...</p>
+          <p className="mt-4 text-gray-600">Loading stays...</p>
         </div>
       </div>
     );
@@ -134,20 +135,12 @@ const Properties = () => {
   return (
     <div className="min-h-screen">
       {/* Header Section */}
-      <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-teal-600 overflow-hidden">
-        {/* Background Elements */}
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/10 rounded-full blur-3xl animate-float"></div>
-        <div
-          className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-300/10 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "2s" }}
-        ></div>
-
+      <div className="relative overflow-hidden bg-primary-900">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
-            <div className="animate-fade-in-up">
-              <h1 className="text-4xl lg:text-5xl font-bold text-white">
-                Find Your Perfect Stay
+            <div>
+              <h1 className="text-4xl lg:text-5xl font-semibold text-white">
+                Explore stays
               </h1>
               <p className="mt-3 text-lg text-white/90">
                 {filteredProperties.length} properties available
@@ -157,8 +150,9 @@ const Properties = () => {
             {/* Mobile Filter Toggle */}
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden mt-6 inline-flex items-center px-6 py-3 glass border border-white/30 rounded-2xl text-sm font-semibold text-white hover:bg-white/20 transform hover:scale-105 transition-all duration-300 animate-fade-in-up"
-              style={{ animationDelay: "0.2s" }}
+              aria-expanded={showFilters}
+              aria-controls="stay-filters"
+              className="lg:hidden mt-6 inline-flex items-center px-6 py-3 border border-white/30 rounded-2xl text-sm font-semibold text-white hover:bg-white/20 transform transition-colors duration-300"
             >
               <svg
                 className="w-5 h-5 mr-2"
@@ -183,15 +177,15 @@ const Properties = () => {
         <div className="lg:grid lg:grid-cols-4 lg:gap-8">
           {/* Filters Sidebar */}
           <div
+            id="stay-filters"
             className={`lg:col-span-1 ${
               showFilters ? "block" : "hidden lg:block"
             }`}
           >
             <div
-              className="card-modern p-8 sticky top-6 animate-fade-in-up"
-              style={{ animationDelay: "0.3s" }}
+              className="card-modern p-4 lg:sticky lg:top-20"
             >
-              <h3 className="text-xl font-bold text-gray-900 mb-6">Filters</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-6">Filters</h3>
 
               {/* Location Filter */}
               <div className="mb-6">
@@ -376,7 +370,7 @@ const PropertyCard = ({ property }) => {
   };
 
   return (
-    <div className="card-modern overflow-hidden group animate-fade-in-up">
+    <div className="card-modern overflow-hidden group">
       {/* Image Carousel */}
       <div className="relative h-64 overflow-hidden">
         <img
@@ -388,7 +382,7 @@ const PropertyCard = ({ property }) => {
               : "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
           }
           alt={property.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover transition-transform duration-300"
         />
 
         {/* Image Navigation */}
@@ -465,6 +459,8 @@ const PropertyCard = ({ property }) => {
             e.preventDefault();
             setIsLiked(!isLiked);
           }}
+          aria-label={isLiked ? "Remove from favorites" : "Add to favorites"}
+          aria-pressed={isLiked}
           className="absolute top-3 right-3 p-2 rounded-full bg-white/80 hover:bg-white transition-colors"
         >
           <svg
@@ -496,8 +492,9 @@ const PropertyCard = ({ property }) => {
             <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">
               {property.title}
             </h3>
-            <p className="text-sm text-gray-600">
-              {property.location?.city}, {property.location?.state}
+            <p className="flex items-start gap-2 text-sm text-gray-600">
+              <MapPinIcon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary-700" />
+              <span>{[property.location?.city, property.location?.state].filter(Boolean).join(", ") || "Location not specified"}</span>
             </p>
           </div>
           <div className="flex items-center ml-2">
@@ -571,12 +568,12 @@ const PropertyCard = ({ property }) => {
         {/* Price */}
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xl font-bold text-gray-900">
+            <span className="text-xl font-semibold text-gray-900">
               ₹{property.price}
             </span>
             <span className="text-sm text-gray-600"> / night</span>
           </div>
-          <div className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-semibold rounded-2xl hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl animate-glow">
+          <div className="px-6 py-3 text-white text-sm font-semibold rounded-2xl transform transition-colors duration-300 shadow-sm bg-primary-700 hover:bg-primary-800">
             View Details
           </div>
         </div>

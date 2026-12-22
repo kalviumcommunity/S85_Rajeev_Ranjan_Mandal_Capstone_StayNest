@@ -1,0 +1,6 @@
+# Local agent configuration and installed skills
+/.agents/
+/.claude/
+/.continue/
+/.trae/
+/skills-lock.json

@@ -1,3 +1,4 @@
+import { BookOpenIcon, ChatBubbleLeftRightIcon, EnvelopeIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -28,13 +29,13 @@ const Support = () => {
   });
 
   const faqCategories = [
-    { id: "all", name: "All Topics", icon: "📋" },
-    { id: "booking", name: "Booking & Reservations", icon: "📅" },
-    { id: "hosting", name: "Hosting", icon: "🏠" },
-    { id: "payments", name: "Payments & Billing", icon: "💳" },
-    { id: "safety", name: "Safety & Security", icon: "🛡️" },
-    { id: "account", name: "Account Management", icon: "👤" },
-    { id: "technical", name: "Technical Issues", icon: "⚙️" },
+    { id: "all", name: "All Topics" },
+    { id: "booking", name: "Booking & Reservations" },
+    { id: "hosting", name: "Hosting" },
+    { id: "payments", name: "Payments & Billing" },
+    { id: "safety", name: "Safety & Security" },
+    { id: "account", name: "Account Management" },
+    { id: "technical", name: "Technical Issues" },
   ];
 
   const faqs = [
@@ -257,56 +258,43 @@ const Support = () => {
     {
       title: "Live Chat",
       description: "Get instant help from our support team",
-      icon: "💬",
+      Icon: ChatBubbleLeftRightIcon,
       action: "Start Chat",
       available: "24/7",
-      color: "bg-blue-500",
     },
     {
       title: "Phone Support",
       description: "Speak directly with a support specialist",
-      icon: "📞",
+      Icon: PhoneIcon,
       action: "Call Now",
       available: "24/7",
-      color: "bg-green-500",
     },
     {
       title: "Email Support",
       description: "Send us a detailed message",
-      icon: "✉️",
+      Icon: EnvelopeIcon,
       action: "Send Email",
       available: "2hr response",
-      color: "bg-purple-500",
     },
     {
       title: "Help Center",
       description: "Browse our comprehensive guides",
-      icon: "📚",
+      Icon: BookOpenIcon,
       action: "Browse Guides",
       available: "Self-service",
-      color: "bg-orange-500",
     },
   ];
 
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-teal-600 overflow-hidden py-20">
-        {/* Background Elements */}
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/10 rounded-full blur-3xl animate-float"></div>
-        <div
-          className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-300/10 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "2s" }}
-        ></div>
-
+      <div className="relative overflow-hidden py-20 bg-primary-900">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl lg:text-6xl font-bold text-white mb-6 animate-fade-in-up">
+          <h1 className="text-4xl lg:text-6xl font-semibold text-white mb-6">
             Support Center
           </h1>
           <p
-            className="text-xl text-white/90 max-w-3xl mx-auto animate-fade-in-up"
-            style={{ animationDelay: "0.2s" }}
+            className="text-xl text-white/90 max-w-3xl mx-auto"
           >
             Find answers to common questions or get in touch with our support
             team
@@ -320,13 +308,12 @@ const Support = () => {
           {supportOptions.map((option, index) => (
             <div
               key={index}
-              className="card-modern p-8 animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="card-modern p-8"
             >
               <div
-                className={`w-12 h-12 ${option.color} rounded-lg flex items-center justify-center text-white text-2xl mb-4`}
+                className="mb-4 text-gray-600"
               >
-                {option.icon}
+                <option.Icon aria-hidden="true" className="h-[18px] w-[18px]" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
                 {option.title}
@@ -338,7 +325,7 @@ const Support = () => {
                 </span>
                 <button
                   onClick={() => handleSupportAction(option.title)}
-                  className="text-blue-600 hover:text-blue-700 font-medium text-sm hover:underline transition-all"
+                  className="text-blue-600 hover:text-blue-700 font-medium text-sm hover:underline transition-colors"
                 >
                   {option.action} →
                 </button>
@@ -350,10 +337,9 @@ const Support = () => {
         {/* FAQ Section */}
         <div
           id="faq-section"
-          className="card-modern p-10 animate-fade-in-up"
-          style={{ animationDelay: "0.5s" }}
+          className="card-modern p-10"
         >
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-6">
             Frequently Asked Questions
           </h2>
 
@@ -377,7 +363,7 @@ const Support = () => {
                 >
                   {faqCategories.map((category) => (
                     <option key={category.id} value={category.id}>
-                      {category.icon} {category.name}
+                      {category.name}
                     </option>
                   ))}
                 </select>
@@ -430,12 +416,10 @@ const Support = () => {
 
         {/* Contact CTA */}
         <div
-          className="mt-16 bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 rounded-3xl p-10 text-center relative overflow-hidden animate-fade-in-up"
-          style={{ animationDelay: "0.7s" }}
+          className="mt-16 rounded-3xl p-10 text-center relative overflow-hidden bg-primary-900"
         >
-          <div className="absolute inset-0 bg-black/10"></div>
           <div className="relative">
-            <h2 className="text-3xl font-bold text-white mb-6">
+            <h2 className="text-3xl font-semibold text-white mb-6">
               Still need help?
             </h2>
             <p className="text-white/90 mb-8 text-lg">
@@ -445,11 +429,11 @@ const Support = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/contact"
-                className="bg-white text-blue-600 py-4 px-8 rounded-2xl font-semibold hover:bg-gray-50 transform hover:scale-105 transition-all duration-300 shadow-lg"
+                className="bg-white text-blue-600 py-4 px-8 rounded-2xl font-semibold hover:bg-gray-50 transform transition-colors duration-300 shadow-sm"
               >
                 Contact Support
               </Link>
-              <button className="glass border border-white/30 text-white py-4 px-8 rounded-2xl font-semibold hover:bg-white/20 transform hover:scale-105 transition-all duration-300">
+              <button className="border border-white/30 text-white py-4 px-8 rounded-2xl font-semibold hover:bg-white/20 transform transition-colors duration-300">
                 Start Live Chat
               </button>
             </div>
@@ -462,7 +446,7 @@ const Support = () => {
             <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-gray-900">
+                  <h3 className="text-xl font-semibold text-gray-900">
                     📧 Email Support
                   </h3>
                   <button
@@ -493,7 +477,7 @@ const Support = () => {
                         : "bg-red-50 text-red-700"
                     }`}
                   >
-                    {submitMessage}
+                    {submitMessage.replace(/^[✅❌] +/u, "")}
                   </div>
                 )}
 
@@ -607,7 +591,7 @@ const Support = () => {
             <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-gray-900">
+                  <h3 className="text-xl font-semibold text-gray-900">
                     📞 Phone Support
                   </h3>
                   <button
@@ -638,7 +622,7 @@ const Support = () => {
                         : "bg-red-50 text-red-700"
                     }`}
                   >
-                    {submitMessage}
+                    {submitMessage.replace(/^[✅❌] +/u, "")}
                   </div>
                 )}
 
