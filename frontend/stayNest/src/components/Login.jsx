@@ -79,7 +79,7 @@ const Login = () => {
               className="h-40 w-auto"
             />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-semibold text-gray-900">
             Welcome to StayNest
           </h1>
           <p className="text-gray-600 mt-2">Sign in to your account</p>
@@ -88,7 +88,7 @@ const Login = () => {
         <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
           <div className="px-6 py-8 sm:px-8 sm:py-10">
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-2">
+              <h2 className="text-2xl font-semibold mb-2 text-gray-900">
                 Welcome back
               </h2>
               <p className="text-sm text-gray-600">
@@ -145,7 +145,7 @@ const Login = () => {
                         errors.email
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
                           : "border-gray-200 focus:border-primary-500 focus:ring-primary-500"
-                      } rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-all duration-200 bg-white border-gray-200 focus:bg-white`}
+                      } rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-colors duration-200 bg-white border-gray-200 focus:bg-white`}
                       placeholder="you@example.com"
                     />
                   </div>
@@ -200,7 +200,7 @@ const Login = () => {
                         errors.password
                           ? "border-red-300 focus:border-red-500 focus:ring-red-500"
                           : "border-gray-200 focus:border-primary-500 focus:ring-primary-500"
-                      } rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-all duration-200 bg-white border-gray-200 focus:bg-white`}
+                      } rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm transition-colors duration-200 bg-white border-gray-200 focus:bg-white`}
                       placeholder="••••••••"
                     />
                   </div>
@@ -253,7 +253,7 @@ const Login = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-blue-600 hover:from-primary-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 transform active:scale-[0.98] bg-primary-700 hover:bg-primary-800"
                 >
                   {isSubmitting ? (
                     <>
@@ -329,7 +329,7 @@ const Login = () => {
               <div className="mt-6">
                 <Link
                   to="/register"
-                  className="group w-full flex justify-center py-3.5 px-4 border border-gray-200 rounded-xl shadow-sm text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="group w-full flex justify-center py-3.5 px-4 border border-gray-200 rounded-xl shadow-sm text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors duration-200 transform active:scale-[0.98]"
                 >
                   Create an account
                   <svg

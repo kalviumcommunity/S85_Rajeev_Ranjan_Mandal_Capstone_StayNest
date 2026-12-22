@@ -168,8 +168,8 @@ const TermsOfService = () => {
     <div className="min-h-screen bg-gray-50 py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+        <div className="bg-white rounded-2xl shadow-sm p-8 mb-8">
+          <h1 className="text-4xl font-semibold text-gray-900 mb-4">
             Terms of Service
           </h1>
           <p className="text-lg text-gray-600 mb-4">
@@ -211,8 +211,8 @@ const TermsOfService = () => {
         </div>
 
         {/* Table of Contents */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+        <div className="bg-white rounded-2xl shadow-sm p-8 mb-8">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-4">
             Table of Contents
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -234,9 +234,9 @@ const TermsOfService = () => {
             <div
               key={sectionIndex}
               id={`section-${sectionIndex}`}
-              className="bg-white rounded-2xl shadow-lg p-8"
+              className="bg-white rounded-2xl shadow-sm p-8"
             >
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-6">
                 {sectionIndex + 1}. {section.title}
               </h2>
               <div className="space-y-6">
@@ -256,7 +256,7 @@ const TermsOfService = () => {
         {/* Contact and Updates */}
         <div className="bg-blue-600 rounded-2xl p-8 mt-8">
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-bold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-white mb-4">
               Questions or Concerns?
             </h2>
             <p className="text-blue-100">

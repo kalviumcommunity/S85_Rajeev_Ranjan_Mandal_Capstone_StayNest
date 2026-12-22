@@ -207,7 +207,7 @@ const BookingChat = () => {
             >
               <span className="mr-2">←</span> Back to Booking
             </Link>
-            <h1 className="text-2xl font-bold text-gray-900 mt-2">
+            <h1 className="text-2xl font-semibold text-gray-900 mt-2">
               Booking Chat
             </h1>
             <p className="text-gray-600 text-sm mt-1">
@@ -228,7 +228,7 @@ const BookingChat = () => {
         <div className="bg-white rounded-xl border shadow-sm overflow-hidden">
           <div
             ref={scrollRef}
-            className="h-[60vh] overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-gray-50 to-white"
+            className="h-[60vh] overflow-y-auto p-4 space-y-3 bg-gray-50"
           >
             {messages.length === 0 && (
               <div className="h-full flex items-center justify-center text-gray-500 text-sm">

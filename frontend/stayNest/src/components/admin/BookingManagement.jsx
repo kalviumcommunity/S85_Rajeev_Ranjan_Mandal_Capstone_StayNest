@@ -131,7 +131,7 @@ const BookingManagement = () => {
         {bookings.map((booking) => (
           <div
             key={booking._id}
-            className="border rounded-lg p-6 hover:shadow-md transition-shadow"
+            className="border rounded-lg p-6 transition-shadow"
           >
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Booking Details */}
@@ -142,7 +142,7 @@ const BookingManagement = () => {
                       {booking.property?.title || "Property Not Found"}
                     </h4>
                     <p className="text-sm text-gray-600">
-                      📍 {booking.property?.location?.city}
+                      {booking.property?.location?.city}
                     </p>
                   </div>
                   <span
@@ -190,7 +190,7 @@ const BookingManagement = () => {
                   </div>
                   <div>
                     <p className="text-gray-500">Total Amount</p>
-                    <p className="font-bold text-lg text-green-600">
+                    <p className="font-semibold text-lg text-green-600">
                       ₹{booking.totalPrice}
                     </p>
                   </div>
@@ -252,7 +252,7 @@ const BookingManagement = () => {
                       onClick={() => handleRefund(booking)}
                       className="w-full bg-purple-500 text-white px-4 py-2 rounded text-sm hover:bg-purple-600 transition-colors"
                     >
-                      💰 Process Refund
+                      Process Refund
                     </button>
                   )}
 
@@ -270,7 +270,6 @@ const BookingManagement = () => {
 
       {bookings.length === 0 && (
         <div className="text-center py-12 text-gray-500">
-          <div className="text-4xl mb-4">📅</div>
           <p>No bookings found matching your criteria.</p>
         </div>
       )}

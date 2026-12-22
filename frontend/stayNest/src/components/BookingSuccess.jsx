@@ -9,7 +9,7 @@ const BookingSuccess = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-4">
             Booking Not Found
           </h2>
           <p className="text-gray-600 mb-6">
@@ -29,7 +29,7 @@ const BookingSuccess = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-xl shadow-lg border p-8 text-center">
+        <div className="bg-white rounded-xl shadow-sm border p-8 text-center">
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <svg
               className="w-8 h-8 text-green-600"
@@ -46,7 +46,7 @@ const BookingSuccess = () => {
             </svg>
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl font-semibold text-gray-900 mb-4">
             Booking Confirmed!
           </h1>
           <p className="text-lg text-gray-600 mb-4">

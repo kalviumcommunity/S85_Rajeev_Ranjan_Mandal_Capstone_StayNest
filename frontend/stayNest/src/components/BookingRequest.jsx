@@ -136,7 +136,7 @@ const BookingRequest = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-4">
             Booking Information Missing
           </h2>
           <p className="text-gray-600 mb-6">
@@ -177,7 +177,7 @@ const BookingRequest = () => {
             </svg>
             Back to Property
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-semibold text-gray-900">
             Complete Your Booking
           </h1>
           <p className="text-gray-600 mt-2">
@@ -436,7 +436,7 @@ const BookingRequest = () => {
 
           {/* Price Summary Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-lg border p-6 sticky top-6">
+            <div className="bg-white rounded-xl shadow-sm border p-6 sticky top-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">
                 Price Summary
               </h3>
@@ -479,7 +479,7 @@ const BookingRequest = () => {
                 type="submit"
                 form="booking-form"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="w-full text-white py-3 px-4 rounded-lg font-semibold transform transition-colors duration-300 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none bg-primary-700 hover:bg-primary-800"
               >
                 {loading ? "Processing..." : "Confirm Booking"}
               </button>

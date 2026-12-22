@@ -73,7 +73,7 @@ const BookingDetail = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl font-semibold text-gray-900 mb-4">
             Booking Not Found
           </h2>
           <p className="text-gray-600 mb-6">
@@ -117,7 +117,7 @@ const BookingDetail = () => {
           </Link>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-3xl font-semibold text-gray-900">
                 Booking Details
               </h1>
               <p className="text-gray-600 mt-2">Booking ID: {booking._id}</p>

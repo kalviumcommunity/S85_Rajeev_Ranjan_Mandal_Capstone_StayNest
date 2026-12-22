@@ -221,7 +221,7 @@ function AppContent() {
                     alt="StayNest"
                     className="h-40 w-auto mx-auto mb-6"
                   />
-                  <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                  <h2 className="text-3xl font-semibold text-gray-800 mb-4">
                     404 - Page Not Found
                   </h2>
                   <p className="text-gray-600 mb-8">
@@ -230,7 +230,7 @@ function AppContent() {
                   </p>
                   <Link
                     to="/"
-                    className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-2xl font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg"
+                    className="inline-flex items-center text-white px-6 py-3 rounded-2xl font-semibold transform transition-colors duration-300 shadow-sm bg-primary-700 hover:bg-primary-800"
                   >
                     <svg
                       className="w-5 h-5 mr-2"
@@ -261,7 +261,7 @@ function AppContent() {
               <img
                 src="/stayNest_logo.png"
                 alt="StayNest"
-                className="h-20 w-auto"
+                className="h-12 w-auto"
               />
               <div>
                 <p className="text-gray-800 font-semibold text-lg">StayNest</p>
@@ -270,7 +270,7 @@ function AppContent() {
                 </p>
               </div>
             </div>
-            <div className="flex space-x-6">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
               <Link
                 to="/privacy-policy"
                 className="text-gray-500 hover:text-blue-600 text-sm font-medium transition-colors"

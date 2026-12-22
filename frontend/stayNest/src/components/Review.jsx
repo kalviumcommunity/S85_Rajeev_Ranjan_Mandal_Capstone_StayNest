@@ -191,7 +191,7 @@ const Review = () => {
             </svg>
             Back to Property
           </button>
-          <h1 className="text-3xl font-bold text-gray-900">Property Reviews</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">Property Reviews</h1>
         </div>
 
         {/* Success/Error Messages */}
@@ -209,7 +209,7 @@ const Review = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Review Form */}
-          <div className="bg-white rounded-2xl shadow-lg p-6">
+          <div className="bg-white rounded-2xl shadow-sm p-6">
             <h2 className="text-xl font-semibold text-gray-900 mb-6">
               {editingReview ? "Edit Review" : "Leave a Review"}
             </h2>
@@ -296,7 +296,7 @@ const Review = () => {
           </div>
 
           {/* Reviews List */}
-          <div className="bg-white rounded-2xl shadow-lg p-6">
+          <div className="bg-white rounded-2xl shadow-sm p-6">
             <h2 className="text-xl font-semibold text-gray-900 mb-6">
               All Reviews ({reviews.length})
             </h2>

@@ -99,7 +99,7 @@ const OAuthRoleSelection = () => {
       <div className="max-w-md w-full">
         {/* Logo/Brand Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary-500 to-blue-600 rounded-2xl shadow-lg mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl shadow-sm mb-4 bg-primary-700">
             <svg
               className="w-8 h-8 text-white"
               fill="none"
@@ -114,13 +114,13 @@ const OAuthRoleSelection = () => {
               />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">StayNest</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">StayNest</h1>
         </div>
 
         <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
           <div className="px-8 py-10">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-2">
                 Welcome, {userInfo.name}!
               </h2>
               <p className="text-gray-600">
@@ -146,7 +146,7 @@ const OAuthRoleSelection = () => {
                     />
                     <label
                       htmlFor="guest-role"
-                      className={`flex items-center p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 ${
+                      className={`flex items-center p-4 border-2 rounded-xl cursor-pointer transition-colors duration-200 ${
                         selectedRole === "guest"
                           ? "border-primary-500 bg-primary-50 text-primary-700"
                           : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
@@ -190,7 +190,7 @@ const OAuthRoleSelection = () => {
                     />
                     <label
                       htmlFor="host-role"
-                      className={`flex items-center p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 ${
+                      className={`flex items-center p-4 border-2 rounded-xl cursor-pointer transition-colors duration-200 ${
                         selectedRole === "host"
                           ? "border-primary-500 bg-primary-50 text-primary-700"
                           : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
@@ -228,7 +228,7 @@ const OAuthRoleSelection = () => {
                 <button
                   onClick={handleRoleSubmit}
                   disabled={isSubmitting}
-                  className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-sm font-semibold text-white bg-gradient-to-r from-primary-600 to-blue-600 hover:from-primary-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                  className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 transform active:scale-[0.98] bg-primary-700 hover:bg-primary-800"
                 >
                   {isSubmitting ? (
                     <>

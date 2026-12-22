@@ -347,7 +347,7 @@ const EditProperty = () => {
             </svg>
             Back to Dashboard
           </button>
-          <h1 className="text-3xl font-bold text-gray-900">Edit Property</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">Edit Property</h1>
         </div>
 
         {/* Success/Error Messages */}
@@ -364,7 +364,7 @@ const EditProperty = () => {
         )}
 
         {/* Edit Form */}
-        <div className="bg-white rounded-2xl shadow-lg p-8">
+        <div className="bg-white rounded-2xl shadow-sm p-8">
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Basic Information */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
