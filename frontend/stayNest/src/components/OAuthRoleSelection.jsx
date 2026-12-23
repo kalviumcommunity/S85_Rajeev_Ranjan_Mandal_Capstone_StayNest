@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { resumeAssistantBooking } from "../utils/assistantBookingDraft";
 
 const OAuthRoleSelection = () => {
   const navigate = useNavigate();
@@ -68,7 +69,7 @@ const OAuthRoleSelection = () => {
       const successMessage = `Welcome ${data.user.name}! Your account has been set up as a ${selectedRole}.`;
       
       setTimeout(() => {
-        navigate("/", {
+        navigate(resumeAssistantBooking(), {
           state: {
             message: successMessage,
             type: "success",

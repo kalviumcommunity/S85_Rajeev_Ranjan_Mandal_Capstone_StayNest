@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { resumeAssistantBooking } from "../utils/assistantBookingDraft";
 
 const OAuthSuccess = () => {
   const navigate = useNavigate();
@@ -43,7 +44,7 @@ const OAuthSuccess = () => {
 
             // Redirect to home page after a short delay
             setTimeout(() => {
-              navigate("/", {
+              navigate(resumeAssistantBooking(), {
                 state: {
                   message: successMessage,
                   type: "success",

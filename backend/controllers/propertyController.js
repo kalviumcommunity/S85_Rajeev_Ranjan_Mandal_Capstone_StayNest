@@ -1,5 +1,7 @@
 const Property = require("../models/Property");
 const User = require("../models/User");
+const Booking = require("../models/Booking");
+const Review = require("../models/Review");
 
 // Create a new property
 const createProperty = async (req, res) => {
@@ -162,15 +164,56 @@ const getMyProperties = async (req, res) => {
   try {
     const hostId = req.user.id; // Get host ID from JWT token
 
-    const properties = await Property.find({ host: hostId }).populate(
-      "host",
-      "name email profilePicture"
+    const properties = await Property.find({ host: hostId })
+      .populate("host", "name email profilePicture")
+      .lean();
+
+    const propertyFilter = { $in: properties.map((property) => property._id) };
+    const [bookingTotals, ratings] = await Promise.all([
+      Booking.aggregate([
+        {
+          $match: {
+            property: propertyFilter,
+            $or: [
+              { status: "completed" },
+              { status: "confirmed", checkOut: { $lte: new Date() } },
+            ],
+          },
+        },
+        {
+          $group: {
+            _id: "$property",
+            completedBookings: { $sum: 1 },
+            revenue: { $sum: "$totalPrice" },
+          },
+        },
+      ]),
+      Review.aggregate([
+        { $match: { property: propertyFilter, rating: { $gte: 1, $lte: 5 } } },
+        { $group: { _id: null, averageRating: { $avg: "$rating" } } },
+      ]),
+    ]);
+
+    const totalsByProperty = new Map(
+      bookingTotals.map((total) => [String(total._id), total])
     );
 
     res.status(200).json({
       success: true,
-      properties,
+      properties: properties.map((property) => ({
+        ...property,
+        completedBookings:
+          totalsByProperty.get(String(property._id))?.completedBookings ?? 0,
+      })),
       count: properties.length,
+      stats: {
+        totalBookings: bookingTotals.reduce(
+          (sum, total) => sum + total.completedBookings,
+          0
+        ),
+        totalRevenue: bookingTotals.reduce((sum, total) => sum + total.revenue, 0),
+        averageRating: ratings[0]?.averageRating ?? null,
+      },
     });
   } catch (error) {
     console.error("Error in getMyProperties:", error);

@@ -1,22 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
+const formatRevenue = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  minimumFractionDigits: 0,
+});
+
 const HostDashboard = () => {
-  const [properties, setProperties] = useState([]);
-  const [stats, setStats] = useState({
-    totalProperties: 0,
-    totalBookings: 0,
-    totalRevenue: 0,
-    averageRating: 0,
-  });
+  const [dashboard, setDashboard] = useState(null);
+  const [loadError, setLoadError] = useState(null);
+  const [refreshCount, setRefreshCount] = useState(0);
+  const properties = dashboard?.properties ?? [];
+  const stats = dashboard?.stats;
 
   useEffect(() => {
-    // Fetch user properties from API
-    const fetchProperties = async () => {
+    const controller = new AbortController();
+    const fetchDashboard = async () => {
       try {
         const response = await fetch(
           `${import.meta.env.VITE_API_URL}/properties/my-properties`,
           {
+            signal: controller.signal,
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
@@ -25,50 +30,26 @@ const HostDashboard = () => {
 
         const result = await response.json();
 
-        if (result.success) {
-          const userProperties = result.properties;
-          setProperties(userProperties);
-
-          // Calculate stats
-          const totalProperties = userProperties.length;
-          const totalBookings = userProperties.reduce(
-            (sum, prop) => sum + (prop.reviews || 0),
-            0,
-          );
-          const totalRevenue = userProperties.reduce(
-            (sum, prop) => sum + prop.price * (prop.reviews || 0),
-            0,
-          );
-          const averageRating =
-            userProperties.length > 0
-              ? userProperties.reduce(
-                  (sum, prop) => sum + (prop.rating || 0),
-                  0,
-                ) / userProperties.length
-              : 0;
-
-          setStats({
-            totalProperties,
-            totalBookings,
-            totalRevenue,
-            averageRating: averageRating.toFixed(1),
-          });
+        if (!response.ok || !result.success || !result.stats) {
+          throw new Error(result.message || "Failed to load host dashboard");
         }
+        if (!controller.signal.aborted) setDashboard(result);
       } catch (error) {
-        console.error("Error fetching properties:", error);
-        // Fallback to empty state
-        setProperties([]);
-        setStats({
-          totalProperties: 0,
-          totalBookings: 0,
-          totalRevenue: 0,
-          averageRating: 0,
-        });
+        if (controller.signal.aborted) return;
+        console.error("Error loading host dashboard:", error);
+        setLoadError("Could not load your host dashboard. Please try again.");
       }
     };
 
-    fetchProperties();
-  }, []);
+    fetchDashboard();
+    return () => controller.abort();
+  }, [refreshCount]);
+
+  const refreshDashboard = () => {
+    setDashboard(null);
+    setLoadError(null);
+    setRefreshCount((count) => count + 1);
+  };
 
   const deleteProperty = async (propertyId) => {
     if (window.confirm("Are you sure you want to delete this property?")) {
@@ -86,10 +67,7 @@ const HostDashboard = () => {
         const result = await response.json();
 
         if (result.success) {
-          const updatedProperties = properties.filter(
-            (prop) => (prop._id || prop.id) !== propertyId,
-          );
-          setProperties(updatedProperties);
+          refreshDashboard();
           alert("Property deleted successfully!");
         } else {
           throw new Error(result.message || "Failed to delete property");
@@ -173,7 +151,7 @@ const HostDashboard = () => {
                   Total Properties
                 </p>
                 <p className="text-3xl font-semibold text-gray-900 mt-1">
-                  {stats.totalProperties}
+                  {dashboard?.count ?? "—"}
                 </p>
               </div>
             </div>
@@ -185,10 +163,10 @@ const HostDashboard = () => {
             <div className="flex items-center">
               <div>
                 <p className="text-sm font-semibold text-gray-500">
-                  Total Bookings
+                  Completed Bookings
                 </p>
                 <p className="text-3xl font-semibold text-gray-900 mt-1">
-                  {stats.totalBookings}
+                  {stats?.totalBookings ?? "—"}
                 </p>
               </div>
             </div>
@@ -203,7 +181,7 @@ const HostDashboard = () => {
                   Total Revenue
                 </p>
                 <p className="text-3xl font-semibold text-gray-900 mt-1">
-                  ₹{stats.totalRevenue.toLocaleString()}
+                  {stats ? formatRevenue.format(stats.totalRevenue) : "—"}
                 </p>
               </div>
             </div>
@@ -218,7 +196,7 @@ const HostDashboard = () => {
                   Average Rating
                 </p>
                 <p className="text-3xl font-semibold text-gray-900 mt-1">
-                  {stats.averageRating}
+                  {stats ? (stats.averageRating?.toFixed(1) ?? "No reviews yet") : "—"}
                 </p>
               </div>
             </div>
@@ -235,7 +213,20 @@ const HostDashboard = () => {
             </h2>
           </div>
 
-          {properties.length === 0 ? (
+          {loadError ? (
+            <div className="p-6">
+              <p role="alert">{loadError}</p>
+              <button
+                type="button"
+                onClick={refreshDashboard}
+                className="mt-2 font-semibold text-primary-700"
+              >
+                Retry
+              </button>
+            </div>
+          ) : !dashboard ? (
+            <p role="status" className="p-6 text-gray-500">Loading your dashboard…</p>
+          ) : properties.length === 0 ? (
             <div className="text-center py-12">
               <svg
                 className="mx-auto h-12 w-12 text-gray-400"
@@ -309,6 +300,10 @@ const HostDashboard = () => {
                             {property.bedrooms} bed
                           </span>
                         </div>
+                        <p className="mt-1 text-sm text-gray-500">
+                          {property.completedBookings} completed{" "}
+                          {property.completedBookings === 1 ? "booking" : "bookings"}
+                        </p>
                       </div>
                     </div>
 

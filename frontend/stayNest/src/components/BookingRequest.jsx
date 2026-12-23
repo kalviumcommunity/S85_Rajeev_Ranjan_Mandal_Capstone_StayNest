@@ -1,15 +1,62 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { clearAssistantDraft, readAssistantDraft } from "../utils/assistantBookingDraft";
 
-const BookingRequest = () => {
+function AssistantBookingReview({ propertyId }) {
+  const [draft] = useState(readAssistantDraft);
+  const [property, setProperty] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (draft?.propertyId !== propertyId) return;
+    const controller = new AbortController();
+    async function loadReview() {
+      try {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/booking-assistant/review/${propertyId}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ trip: draft.trip }),
+          signal: controller.signal,
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message);
+        setProperty(result.property);
+      } catch (failure) {
+        if (!controller.signal.aborted) setError(failure.message || "Could not load this stay.");
+      }
+    }
+    loadReview();
+    return () => controller.abort();
+  }, [draft, propertyId]);
+
+  if (error || draft?.propertyId !== propertyId) {
+    return (
+      <div className="mx-auto max-w-xl px-4 py-12">
+        <p role="alert">{error || "Start a new search to review this stay."}</p>
+        <Link to="/?assistant=1" className="mt-4 inline-block font-semibold text-emerald-800">Find stays</Link>
+      </div>
+    );
+  }
+  if (!property) return <p role="status" className="p-8 text-center">Loading booking review…</p>;
+  return <BookingForm review={{
+    property,
+    bookingDetails: {
+      checkIn: draft.trip.checkIn,
+      checkOut: draft.trip.checkOut,
+      guests: { adults: draft.trip.adults, children: draft.trip.children, infants: draft.trip.infants },
+    },
+  }} />;
+}
+
+const BookingForm = ({ review }) => {
   const { propertyId } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
 
   // Get property and booking details from navigation state
-  const { property, bookingDetails } = location.state || {};
+  const { property, bookingDetails } = review || location.state || {};
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -22,16 +69,19 @@ const BookingRequest = () => {
     children: bookingDetails?.guests?.children || 0,
     infants: bookingDetails?.guests?.infants || 0,
     specialRequests: "",
-    cancellationPolicy: "moderate",
-    totalPrice: bookingDetails?.totalPrice || 0,
-    priceBreakdown: {
-      basePrice: 0,
-      cleaningFee: 50,
-      serviceFee: 0,
-      taxes: 0,
-      discounts: 0,
-    },
+    cancellationPolicy: review ? property.cancellationPolicy || "moderate" : "moderate",
   });
+  const nights = Math.max(0, Math.ceil((new Date(formData.checkOut) - new Date(formData.checkIn)) / 86400000)) || 0;
+  const initialQuote = property?.quote;
+  const basePrice = (property?.price || 0) * nights;
+  const priceBreakdown = {
+    basePrice,
+    cleaningFee: initialQuote?.priceBreakdown.cleaningFee ?? 500,
+    serviceFee: Math.round(basePrice * 0.14),
+    taxes: Math.round(basePrice * 0.12),
+    discounts: 0,
+  };
+  const totalPrice = basePrice + priceBreakdown.cleaningFee + priceBreakdown.serviceFee + priceBreakdown.taxes;
 
   useEffect(() => {
     if (!user) {
@@ -44,32 +94,13 @@ const BookingRequest = () => {
       return;
     }
 
-    // Calculate price breakdown
-    const nights = bookingDetails.nights || 1;
-    const basePrice = property.price * nights;
-    const serviceFee = Math.round(basePrice * 0.14);
-    const taxes = Math.round(basePrice * 0.12);
-    const cleaningFee = 500;
-    const totalPrice = basePrice + cleaningFee + serviceFee + taxes;
-
-    setFormData((prev) => ({
-      ...prev,
-      totalPrice,
-      priceBreakdown: {
-        basePrice,
-        cleaningFee,
-        serviceFee,
-        taxes,
-        discounts: 0,
-      },
-    }));
   }, [user, property, bookingDetails, propertyId, navigate]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: ["adults", "children", "infants"].includes(name) ? Number(value) : value,
     }));
   };
 
@@ -81,7 +112,7 @@ const BookingRequest = () => {
     try {
       const bookingData = {
         propertyId: property._id,
-        hostId: property.host._id || property.host,
+        assistantReview: Boolean(review),
         checkIn: formData.checkIn,
         checkOut: formData.checkOut,
         guests: {
@@ -89,14 +120,14 @@ const BookingRequest = () => {
           children: formData.children,
           infants: formData.infants,
         },
-        totalPrice: formData.totalPrice,
-        priceBreakdown: formData.priceBreakdown,
+        totalPrice,
+        priceBreakdown,
         cancellationPolicy: formData.cancellationPolicy,
         specialRequests: formData.specialRequests,
         status: "confirmed", // Booking confirmed, payment on arrival
         payment: {
           status: "pending",
-          amount: formData.totalPrice,
+          amount: totalPrice,
           paymentMethod: "pay_on_arrival",
           dueDate: formData.checkIn,
         },
@@ -118,6 +149,7 @@ const BookingRequest = () => {
       }
 
       // Navigate directly to success page (no payment needed)
+      if (review) clearAssistantDraft();
       navigate("/booking-success", {
         state: {
           booking: result.booking,
@@ -226,7 +258,7 @@ const BookingRequest = () => {
               </div>
 
               {/* Host Information */}
-              <div className="bg-white rounded-xl shadow-sm border p-6">
+              {property.host && <div className="bg-white rounded-xl shadow-sm border p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">
                   Your Host
                 </h3>
@@ -269,7 +301,7 @@ const BookingRequest = () => {
                     </p>
                   </div>
                 </div>
-              </div>
+              </div>}
 
               {/* Booking Details */}
               <div className="bg-white rounded-xl shadow-sm border p-6">
@@ -379,6 +411,7 @@ const BookingRequest = () => {
                     <input
                       type="radio"
                       name="cancellationPolicy"
+                      disabled={Boolean(review)}
                       value="flexible"
                       checked={formData.cancellationPolicy === "flexible"}
                       onChange={handleInputChange}
@@ -395,6 +428,7 @@ const BookingRequest = () => {
                     <input
                       type="radio"
                       name="cancellationPolicy"
+                      disabled={Boolean(review)}
                       value="moderate"
                       checked={formData.cancellationPolicy === "moderate"}
                       onChange={handleInputChange}
@@ -411,6 +445,7 @@ const BookingRequest = () => {
                     <input
                       type="radio"
                       name="cancellationPolicy"
+                      disabled={Boolean(review)}
                       value="strict"
                       checked={formData.cancellationPolicy === "strict"}
                       onChange={handleInputChange}
@@ -444,26 +479,26 @@ const BookingRequest = () => {
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between">
                   <span>
-                    ₹{property.price} x {bookingDetails.nights} nights
+                    ₹{property.price} x {nights} nights
                   </span>
-                  <span>₹{formData.priceBreakdown.basePrice}</span>
+                  <span>₹{priceBreakdown.basePrice}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Cleaning fee</span>
-                  <span>₹{formData.priceBreakdown.cleaningFee}</span>
+                  <span>₹{priceBreakdown.cleaningFee}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Service fee</span>
-                  <span>₹{formData.priceBreakdown.serviceFee}</span>
+                  <span>₹{priceBreakdown.serviceFee}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Taxes</span>
-                  <span>₹{formData.priceBreakdown.taxes}</span>
+                  <span>₹{priceBreakdown.taxes}</span>
                 </div>
-                {formData.priceBreakdown.discounts > 0 && (
+                {priceBreakdown.discounts > 0 && (
                   <div className="flex justify-between text-green-600">
                     <span>Discounts</span>
-                    <span>-₹{formData.priceBreakdown.discounts}</span>
+                    <span>-₹{priceBreakdown.discounts}</span>
                   </div>
                 )}
               </div>
@@ -471,14 +506,14 @@ const BookingRequest = () => {
               <div className="border-t pt-4 mb-6">
                 <div className="flex justify-between text-lg font-semibold">
                   <span>Total</span>
-                  <span>₹{formData.totalPrice}</span>
+                  <span>₹{totalPrice}</span>
                 </div>
               </div>
 
               <button
                 type="submit"
                 form="booking-form"
-                disabled={loading}
+                disabled={loading || !nights}
                 className="w-full text-white py-3 px-4 rounded-lg font-semibold transform transition-colors duration-300 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none bg-primary-700 hover:bg-primary-800"
               >
                 {loading ? "Processing..." : "Confirm Booking"}
@@ -500,7 +535,7 @@ const BookingRequest = () => {
                     />
                   </svg>
                   <p className="text-amber-800 text-sm font-medium">
-                    Pay ₹{formData.totalPrice} on arrival - Booking confirmed
+                    Pay ₹{totalPrice} on arrival
                     instantly
                   </p>
                 </div>
@@ -513,4 +548,10 @@ const BookingRequest = () => {
   );
 };
 
-export default BookingRequest;
+export default function BookingRequest() {
+  const { propertyId } = useParams();
+  const { search } = useLocation();
+  return new URLSearchParams(search).has("assistant")
+    ? <AssistantBookingReview key={propertyId} propertyId={propertyId} />
+    : <BookingForm key={propertyId} />;
+}

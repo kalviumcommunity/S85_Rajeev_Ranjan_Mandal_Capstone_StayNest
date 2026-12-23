@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { isArrivalPaymentDue } from "../utils/bookingPayment";
+
+const CANCELLATION_NOTICE_MS = 24 * 60 * 60 * 1000;
 
 const UserBookings = () => {
   const { user } = useAuth();
@@ -8,6 +11,8 @@ const UserBookings = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [cancelling, setCancelling] = useState(null);
+  const [cancellationError, setCancellationError] = useState("");
   const [filter, setFilter] = useState("all"); // all, upcoming, past, cancelled
 
   useEffect(() => {
@@ -40,6 +45,37 @@ const UserBookings = () => {
       setLoading(false);
     }
   };
+
+  async function cancelBooking(bookingId) {
+    if (cancelling || !window.confirm("Cancel this booking?")) return;
+
+    setCancelling(bookingId);
+    setCancellationError("");
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/bookings/${bookingId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+          body: JSON.stringify({ status: "cancelled" }),
+        },
+      );
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.message || "Could not cancel the booking.");
+      }
+      setBookings((previous) => previous.map((booking) =>
+        booking._id === bookingId ? { ...booking, status: result.booking.status } : booking,
+      ));
+    } catch (failure) {
+      setCancellationError(failure.message || "Could not cancel the booking.");
+    } finally {
+      setCancelling(null);
+    }
+  }
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -112,6 +148,11 @@ const UserBookings = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {cancellationError && (
+          <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-red-800">
+            {cancellationError}
+          </p>
+        )}
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-semibold text-gray-900">My Bookings</h1>
@@ -232,9 +273,11 @@ const UserBookings = () => {
                           {booking.status.charAt(0).toUpperCase() +
                             booking.status.slice(1)}
                         </span>
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                          Pay on Arrival
-                        </span>
+                        {isArrivalPaymentDue(booking) && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                            Pay on Arrival
+                          </span>
+                        )}
                       </div>
                       <p className="mt-2 text-lg font-semibold text-gray-900">
                         ₹{booking.totalPrice}
@@ -259,12 +302,22 @@ const UserBookings = () => {
                       >
                         Message
                       </Link>
-                      {booking.status === "confirmed" &&
-                        new Date(booking.checkIn) > new Date() && (
-                          <button className="inline-flex items-center px-3 py-2 border border-red-300 text-sm font-medium rounded-md text-red-700 bg-white hover:bg-red-50">
-                            Cancel Booking
+                      {["pending", "confirmed"].includes(booking.status) &&
+                        (booking.guest?._id ?? booking.guest) === (user._id ?? user.id) &&
+                        (new Date(booking.checkIn).getTime() - Date.now() >= CANCELLATION_NOTICE_MS ? (
+                          <button
+                            type="button"
+                            onClick={() => cancelBooking(booking._id)}
+                            disabled={Boolean(cancelling)}
+                            className="inline-flex items-center px-3 py-2 border border-red-300 text-sm font-medium rounded-md text-red-700 bg-white hover:bg-red-50 disabled:opacity-50"
+                          >
+                            {cancelling === booking._id ? "Cancelling…" : "Cancel Booking"}
                           </button>
-                        )}
+                        ) : (
+                          <p className="self-center text-sm text-gray-600">
+                            Cancellation closes 24 hours before check-in.
+                          </p>
+                        ))}
                       {booking.property && (
                         <Link
                           to={`/properties/${booking.property._id}`}

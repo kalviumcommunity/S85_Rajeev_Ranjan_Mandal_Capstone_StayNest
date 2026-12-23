@@ -1,18 +1,17 @@
 const Booking = require("../models/Booking");
 const Property = require("../models/Property");
 const User = require("../models/User");
+const quote = require("../services/bookingQuote");
+const CANCELLATION_NOTICE_MS = 24 * 60 * 60 * 1000;
 
 // Create a new booking
 const createBooking = async (req, res) => {
   try {
     const {
       propertyId,
-      hostId,
       checkIn,
       checkOut,
       guests,
-      totalPrice,
-      priceBreakdown,
       cancellationPolicy,
       specialRequests,
       additionalServices,
@@ -70,7 +69,7 @@ const createBooking = async (req, res) => {
     }
 
     // Validate guest exists (authenticated user)
-    const guest = await User.findById(guestId);
+    const guest = await User.exists({ _id: guestId });
     if (!guest) {
       return res.status(404).json({
         success: false,
@@ -79,7 +78,7 @@ const createBooking = async (req, res) => {
     }
 
     // Validate host exists
-    const host = await User.findById(hostId);
+    const host = await User.exists({ _id: property.host });
     if (!host) {
       return res.status(404).json({
         success: false,
@@ -88,7 +87,7 @@ const createBooking = async (req, res) => {
     }
 
     // Check if property is available (not marked as unavailable)
-    if (!property.availability) {
+    if (!property.availability || (req.body.assistantReview === true && property.rejectionReason)) {
       return res.status(400).json({
         success: false,
         message: "Property is not available for booking",
@@ -111,8 +110,8 @@ const createBooking = async (req, res) => {
       $or: [
         // Check if existing booking overlaps with new booking
         {
-          checkIn: { $lte: checkOutDate },
-          checkOut: { $gte: checkInDate },
+          checkIn: { $lt: checkOutDate },
+          checkOut: { $gt: checkInDate },
         },
       ],
     });
@@ -132,8 +131,8 @@ const createBooking = async (req, res) => {
       $or: [
         // Check if any existing booking overlaps with new booking
         {
-          checkIn: { $lte: checkOutDate },
-          checkOut: { $gte: checkInDate },
+          checkIn: { $lt: checkOutDate },
+          checkOut: { $gt: checkInDate },
         },
       ],
     });
@@ -146,23 +145,31 @@ const createBooking = async (req, res) => {
     }
 
     // Create new booking
+    const { totalPrice, priceBreakdown } = quote(property.price, checkInDate, checkOutDate);
+    if (req.body.assistantReview === true && req.body.totalPrice !== totalPrice) {
+      return res.status(409).json({
+        success: false,
+        message: "The price changed. Reload the booking review to see the current total.",
+      });
+    }
     const booking = new Booking({
       property: propertyId,
       guest: guestId,
-      host: hostId,
+      host: property.host,
       checkIn: checkInDate,
       checkOut: checkOutDate,
       guests,
       totalPrice,
       priceBreakdown,
-      cancellationPolicy,
+      cancellationPolicy: req.body.assistantReview === true ? property.cancellationPolicy : cancellationPolicy,
       specialRequests,
       additionalServices,
       status: status || "pending",
-      payment: payment || {
+      payment: {
         status: "pending",
-        amount: totalPrice,
         paymentMethod: "pay_on_arrival",
+        ...payment,
+        amount: totalPrice,
       },
     });
 
@@ -213,6 +220,40 @@ const updateBooking = async (req, res) => {
       }
     }
 
+    if (status === "cancelled") {
+      if (booking.status === "cancelled") {
+        return res.json({ success: true, booking });
+      }
+
+      const isGuest = String(booking.guest) === String(userId);
+      const earliestCheckIn = new Date(Date.now() + CANCELLATION_NOTICE_MS);
+      if (isGuest && booking.checkIn < earliestCheckIn) {
+        return res.status(409).json({
+          success: false,
+          message: "Guests can cancel only at least 24 hours before check-in.",
+        });
+      }
+
+      const cancelledBooking = await Booking.findOneAndUpdate(
+        {
+          _id: booking._id,
+          status: { $in: ["pending", "confirmed"] },
+          ...(isGuest ? { guest: userId, checkIn: { $gte: earliestCheckIn } } : { host: userId }),
+        },
+        { $set: { status: "cancelled" } },
+        { new: true, runValidators: true },
+      );
+
+      if (!cancelledBooking) {
+        return res.status(409).json({
+          success: false,
+          message: "This booking can no longer be cancelled. Refresh to see its current status.",
+        });
+      }
+
+      return res.json({ success: true, booking: cancelledBooking });
+    }
+
     // If dates are being updated, validate them
     if (checkIn || checkOut) {
       const newCheckIn = checkIn ? new Date(checkIn) : booking.checkIn;
@@ -256,8 +297,8 @@ const updateBooking = async (req, res) => {
           $or: [
             // Check if any existing booking overlaps with updated booking
             {
-              checkIn: { $lte: newCheckOut },
-              checkOut: { $gte: newCheckIn },
+              checkIn: { $lt: newCheckOut },
+              checkOut: { $gt: newCheckIn },
             },
           ],
         });
@@ -287,13 +328,20 @@ const updateBooking = async (req, res) => {
       }
     }
 
-    // Atomic operation: find and update in one operation to prevent race conditions
+    const updates = {};
+    if (checkIn !== undefined) updates.checkIn = checkIn;
+    if (checkOut !== undefined) updates.checkOut = checkOut;
+    if (guests !== undefined) updates.guests = guests;
+    if (status !== undefined) updates.status = status;
+
+    // Require the original status so an edit cannot overwrite a concurrent cancellation.
     const updatedBooking = await Booking.findOneAndUpdate(
       {
         _id: req.params.id,
+        status: booking.status,
         $or: [{ guest: userId }, { host: userId }],
       },
-      req.body,
+      { $set: updates },
       {
         new: true,
         runValidators: true,
@@ -304,6 +352,13 @@ const updateBooking = async (req, res) => {
       .populate("property")
       .populate("guest", "name email profilePicture")
       .populate("host", "name email profilePicture");
+
+    if (!updatedBooking) {
+      return res.status(409).json({
+        success: false,
+        message: "This booking changed. Refresh and try again.",
+      });
+    }
 
     res.status(200).json({
       success: true,
@@ -431,8 +486,8 @@ const checkAvailability = async (req, res) => {
       $or: [
         // Check if any existing booking overlaps with requested dates
         {
-          checkIn: { $lte: checkOutDate },
-          checkOut: { $gte: checkInDate },
+          checkIn: { $lt: checkOutDate },
+          checkOut: { $gt: checkInDate },
         },
       ],
     });
