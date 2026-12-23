@@ -15,6 +15,7 @@ import Register from "./components/Register";
 import Properties from "./components/Properties";
 import PropertyDetail from "./components/PropertyDetail";
 import BookingRequest from "./components/BookingRequest";
+import { resumeAssistantBooking } from "./utils/assistantBookingDraft";
 import BookingSuccess from "./components/BookingSuccess";
 import BookingDetail from "./components/BookingDetail";
 import BookingChat from "./components/BookingChat";
@@ -63,7 +64,8 @@ const PrivateRoute = ({ children, roles = [] }) => {
 // Public Route Component (for routes that should only be accessible when not logged in)
 const PublicRoute = ({ children }) => {
   const { user } = useAuth();
-  return user ? <Navigate to="/" replace /> : children;
+  const location = useLocation();
+  return user ? <Navigate to={location.pathname === "/login" ? resumeAssistantBooking() : "/"} replace /> : children;
 };
 
 import { useLocation } from "react-router-dom";
@@ -84,6 +86,7 @@ function AppContent() {
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/properties" element={<Properties />} />
+          <Route path="/booking-assistant" element={<Navigate to="/?assistant=1" replace />} />
           <Route path="/properties/:id" element={<PropertyDetail />} />
           <Route path="/auth/success" element={<OAuthSuccess />} />
           <Route path="/auth/role-selection" element={<OAuthRoleSelection />} />

@@ -97,6 +97,25 @@ EMAIL_USER=your_email@example.com
 EMAIL_PASS=your_email_app_password
 ```
 
+### Booking assistant
+
+Open **Booking assistant** on the home page and enter a destination, dates and guest counts. The trip form works without an AI key. For Groq, add the following to `backend/.env` and restart the backend.
+
+```env
+BOOKING_ASSISTANT_PROVIDER=groq
+GROQ_API_KEY=your_groq_api_key
+```
+
+| Provider | Key variable | Default model |
+| --- | --- | --- |
+| `groq` | `GROQ_API_KEY` | `openai/gpt-oss-20b` |
+| `gemini` | `GEMINI_API_KEY` | `gemini-3.1-flash-lite` |
+| `openai` | `OPENAI_API_KEY` | `gpt-4.1-mini` |
+
+StayNest automatically selects the provider if exactly one supported key is set and `BOOKING_ASSISTANT_PROVIDER` is unset. If you keep multiple keys, set `BOOKING_ASSISTANT_PROVIDER` to the one you want. To override the default, set `BOOKING_ASSISTANT_MODEL` to a model that supports JSON output on that provider. When switching providers, clear any previous model override or replace it with a compatible model ID.
+
+The assistant searches available listings without a rejection reason and checks dates and capacity. The selected AI provider receives the trip request and structured trip fields. Listing search and booking review run in StayNest. Confirming a stay uses the existing pay-on-arrival flow.
+
 ### Frontend (`frontend/stayNest/.env`)
 
 Create `frontend/stayNest/.env` with:

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { resumeAssistantBooking } from "../utils/assistantBookingDraft";
 import ReactGA from 'react-ga4';
 
 import GoogleOAuthButton from "./GoogleOAuthButton";
@@ -63,7 +64,7 @@ const Login = () => {
         label: 'User Login',
         value: 1
       });
-      navigate("/");
+      navigate(resumeAssistantBooking());
     }
   };
 

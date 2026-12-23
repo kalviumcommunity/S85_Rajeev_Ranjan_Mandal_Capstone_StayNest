@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { isArrivalPaymentDue } from "../utils/bookingPayment";
 
 const BookingDetail = () => {
   const { bookingId } = useParams();
@@ -90,6 +91,10 @@ const BookingDetail = () => {
       </div>
     );
   }
+
+  const arrivalPaymentDue = isArrivalPaymentDue(booking);
+  const paymentStatus = booking.payment?.status;
+  const showPayment = arrivalPaymentDue || (paymentStatus && paymentStatus !== "pending");
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
@@ -294,57 +299,42 @@ const BookingDetail = () => {
               </div>
             </div>
 
-            {/* Payment Information */}
-            <div className="bg-white rounded-xl shadow-sm border p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                Payment Information
-              </h3>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span>Payment Status</span>
-                  <span
-                    className={`px-2 py-1 rounded text-xs font-medium ${
-                      booking.payment?.status === "completed"
+            {showPayment && (
+              <div className="bg-white rounded-xl shadow-sm border p-6">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                  Payment Information
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Payment Status</span>
+                    <span className={`px-2 py-1 rounded text-xs font-medium ${
+                      paymentStatus === "completed"
                         ? "bg-green-100 text-green-800"
                         : "bg-yellow-100 text-yellow-800"
-                    }`}
-                  >
-                    {booking.payment?.status || "Pending"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Payment Method</span>
-                  <span>Pay on Arrival</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Amount Due</span>
-                  <span className="font-semibold">₹{booking.totalPrice}</span>
-                </div>
-              </div>
-
-              {booking.payment?.status === "pending" && (
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-4">
-                  <div className="flex items-center">
-                    <svg
-                      className="w-4 h-4 text-amber-600 mr-2"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                    <p className="text-amber-800 text-sm">
-                      Payment due on arrival
-                    </p>
+                    }`}>
+                      {paymentStatus || "Pending"}
+                    </span>
                   </div>
+                  {arrivalPaymentDue && (
+                    <>
+                      <div className="flex justify-between">
+                        <span>Payment Method</span>
+                        <span>Pay on Arrival</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Amount Due</span>
+                        <span className="font-semibold">?{booking.totalPrice}</span>
+                      </div>
+                    </>
+                  )}
                 </div>
-              )}
-            </div>
+                {arrivalPaymentDue && (
+                  <p className="bg-amber-50 border border-amber-200 rounded-lg p-3 mt-4 text-amber-800 text-sm">
+                    Payment due on arrival
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

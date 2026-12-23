@@ -1,3 +1,4 @@
+import BookingAssistant from "./BookingAssistant";
 import { useState } from "react";
 import { ArrowRightIcon, CalendarDaysIcon, HomeModernIcon, MapPinIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Link, useNavigate } from "react-router-dom";
@@ -131,6 +132,7 @@ const Home = () => {
           {isAuthenticated ? "Explore stays" : "Create an account"}
         </Link>
       </section>
+      <BookingAssistant />
     </div>
   );
 };
